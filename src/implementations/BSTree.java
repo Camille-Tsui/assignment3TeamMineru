@@ -30,5 +30,222 @@ import utilities.*;
  */
 public class BSTree implements BSTreeADT, Serializable
 {
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	
+	private BSTreeNode root;
+	private int size = 0;
+	
+	public BSTree() {
+		this.root = null;
+	}
+	
+	public BSTree(String element) {
+		this.root = new BSTreeNode(element, null, null);
+		size += 1;
+	}
+
+	@Override
+	public BSTreeNode getRoot() throws NullPointerException {
+		return root;
+	}
+
+	@Override
+	public int getHeight() { 
+		// TODO
+		return 0;
+	}
+
+	@Override
+	public int size() {
+		return size;
+	}
+
+	@Override
+	public boolean isEmpty() {
+		if (size == 0) {
+			return true;
+		}
+		return false;
+	}
+
+	@Override
+	public void clear() {
+		root = null;
+		size = 0;
+		
+	}
+
+	@Override
+	public boolean contains(String entry) throws NullPointerException {
+		if (entry == null) {
+			throw new NullPointerException();
+		}
+
+		if (search(entry) != null) {
+			return true;
+		}
+		return false;
+	}
+
+	@Override
+	public BSTreeNode search(String entry) throws NullPointerException {
+		if (entry == null) {
+			throw new NullPointerException();
+		}
+		
+		BSTreeNode current = root;
+		
+		while (current != null) {
+			int comparison = entry.compareTo(current.getElement());
+			
+			if (comparison < 0) {
+				if (current.getLeft() == null) {
+					return null;
+				}
+				current = current.getLeft();
+			
+			}
+			else if (comparison > 0){
+				if (current.getRight() == null) {
+					return null;
+				}
+				current = current.getRight();
+			}
+			else { // when element is found
+				return current;
+			}			
+		}		
+		return null;
+	}
+
+	@Override
+	public boolean add(String newEntry) throws NullPointerException {
+		if (newEntry == null) {
+			throw new NullPointerException();
+		}
+		
+		if (root == null) {
+			root = new BSTreeNode(newEntry);
+			size += 1;
+			return true;
+		}
+		
+		BSTreeNode current = root;
+		
+		while (current != null) {
+			int comparison = newEntry.compareTo(current.getElement());
+			
+			if (comparison < 0) {
+				if (current.getLeft() == null) {
+					current.setLeft(new BSTreeNode(newEntry));
+					size += 1;
+					return true;
+				}
+				current = current.getLeft();					
+			}
+			else if (comparison > 0){
+				if (current.getRight() == null) {
+					current.setRight(new BSTreeNode(newEntry));
+					size += 1;
+					return true;
+				}				
+				current = current.getRight();
+			}
+			else { // if element already exists
+				return false;
+			}			
+		}
+
+		size += 1;
+		return true;
+	}
+
+	@Override
+	public BSTreeNode findMin() {
+		if (root == null) {
+			return null;
+		}
+		
+		BSTreeNode current = root;
+		
+		while (current.getLeft() != null) {
+			current = current.getLeft();
+		}
+		return current;
+	}
+
+	@Override
+	public BSTreeNode findMax() {
+		if (root == null) {
+			return null;
+		}
+		
+		BSTreeNode current = root;
+		
+		while (current.getRight() != null) {
+			current = current.getRight();
+		}
+		return current;
+	}
+
+	@Override
+	public BSTreeNode removeMin() {
+		if (root == null) {
+			return null;
+		}
+		
+		BSTreeNode current = root;
+		
+		while (current.getLeft().getLeft() != null) {
+			current = current.getLeft();
+		}
+		BSTreeNode min = current.getLeft();
+		
+		current.setLeft(min.getRight());
+		min.setRight(null);
+		size -= 1;
+		return min;
+	}
+
+	@Override
+	public BSTreeNode removeMax() {
+		if (root == null) {
+			return null;
+		}
+		
+		BSTreeNode current = root;
+		
+		while (current.getRight().getRight() != null) {
+			current = current.getRight();
+		}
+		BSTreeNode max = current.getRight();
+		
+		current.setRight(max.getLeft());
+		max.setLeft(null);
+		size -= 1;
+		return max;
+	}
+
+	@Override
+	public Iterator inorderIterator() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Iterator preorderIterator() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Iterator postorderIterator() {
+		// TODO Auto-generated method stub
+		return null;
+	}
     
 }

@@ -236,12 +236,11 @@ public class BSTree implements BSTreeADT, Serializable
 		BSTreeNode[] inorderCopy = new BSTreeNode[size];
 		int copyIndex = 0;
 		BSTreeNode[] stack = new BSTreeNode[size];
-		int stackIndex = 0;
+		int stackIndex = -1;
 		BSTreeNode current = root;
 		
-		stack[stackIndex] = current;
 		
-		while (current != null) {
+		while (current != null || stackIndex >= 0) {
 			
 			// go very left till null
 			while (current != null) {

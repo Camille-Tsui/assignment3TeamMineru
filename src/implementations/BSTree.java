@@ -50,6 +50,9 @@ public class BSTree implements BSTreeADT, Serializable
 
 	@Override
 	public BSTreeNode getRoot() throws NullPointerException {
+		if (root == null) {
+			throw new NullPointerException();
+		}
 		return root;
 	}
 
@@ -198,6 +201,13 @@ public class BSTree implements BSTreeADT, Serializable
 			return null;
 		}
 		
+		if (root.getLeft() == null) {
+			BSTreeNode min = root;
+			root = root.getRight();
+			size -= 1;
+			return min;
+		}
+		
 		BSTreeNode current = root;
 		
 		while (current.getLeft().getLeft() != null) {
@@ -215,6 +225,13 @@ public class BSTree implements BSTreeADT, Serializable
 	public BSTreeNode removeMax() {
 		if (root == null) {
 			return null;
+		}
+		
+		if (root.getRight() == null) {
+			BSTreeNode max = root;
+			root = root.getLeft();
+			size -= 1;
+			return max;
 		}
 		
 		BSTreeNode current = root;
@@ -363,8 +380,73 @@ public class BSTree implements BSTreeADT, Serializable
 
 	@Override
 	public Iterator postorderIterator() {
-		// TODO Auto-generated method stub
-		return null;
+		// putting everything in order
+		BSTreeNode[] postorderCopy = new BSTreeNode[size];
+		int copyIndex = 0;
+		BSTreeNode[] stack = new BSTreeNode[size];
+		int stackIndex = -1;
+		BSTreeNode current = root;
+		BSTreeNode lastVisited = null;
+		
+		
+		while (current != null || stackIndex >= 0) {
+			
+			// go very left till null
+			while (current != null) {
+				stackIndex += 1;
+				stack[stackIndex] = current;
+				current = current.getLeft();
+			}
+			
+			BSTreeNode peekNode = stack[stackIndex];
+			
+			if (peekNode.getRight() != null && peekNode.getRight() != lastVisited) {
+				current = peekNode.getRight();
+			}
+			else {
+				
+				postorderCopy[copyIndex] = peekNode;
+				copyIndex += 1;
+				
+				stack[stackIndex] = null;
+				stackIndex -= 1;
+				lastVisited = peekNode;
+			}
+		}
+		
+		return new Iterator() {
+			int index = 0;
+
+			/**
+			 * Returns {@code true} if the iteration has more elements.
+			 *
+			 * @return {@code true} if there are remaining elements to iterate over
+			 */
+			@Override
+			public boolean hasNext() {
+				if (index < postorderCopy.length) {
+					return true;
+				}
+				return false;
+			}
+			
+			/**
+			 * Returns the next {@link String} element in the iteration.
+			 *
+			 * @return the next {@link String} element in the iteration
+			 * @throws NoSuchElementException if the iteration has no more elements
+			 */
+			@Override
+			public String next() throws NoSuchElementException {
+				if (!hasNext()) {
+					throw new NoSuchElementException();
+				}
+				
+				String element = postorderCopy[index].getElement();
+				index += 1;
+				return element;
+			}
+		};
 	}
     
 }

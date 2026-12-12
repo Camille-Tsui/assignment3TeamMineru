@@ -58,8 +58,24 @@ public class BSTree implements BSTreeADT, Serializable
 
 	@Override
 	public int getHeight() { 
-		// TODO
-		return 0;
+		if (root == null) {
+			return 0;
+		}
+		return getNodeHeight(root);
+	}
+	
+	private int getNodeHeight(BSTreeNode node) {
+		int leftHeight = 0;
+		int rightHeight = 0;
+		
+		if (node.getLeft() != null) {
+			leftHeight = getNodeHeight(node.getLeft());			
+		}
+		if (node.getRight() != null) {			
+			rightHeight = getNodeHeight(node.getRight());
+		}
+		
+		return 1 + Math.max(leftHeight, rightHeight);
 	}
 
 	@Override

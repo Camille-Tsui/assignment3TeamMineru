@@ -298,8 +298,67 @@ public class BSTree implements BSTreeADT, Serializable
 
 	@Override
 	public Iterator preorderIterator() {
-		// TODO Auto-generated method stub
-		return null;
+		// putting everything in order
+		BSTreeNode[] preorderCopy = new BSTreeNode[size];
+		int copyIndex = 0;
+		BSTreeNode[] stack = new BSTreeNode[size];
+		int stackIndex = -1;
+		BSTreeNode current = root;
+		
+		
+		while (current != null || stackIndex >= 0) {
+			
+			// go very left till null
+			while (current != null) {
+				preorderCopy[copyIndex] = current;
+				copyIndex += 1;
+				
+				stackIndex += 1;
+				stack[stackIndex] = current;
+				current = current.getLeft();
+			}
+			
+			current = stack[stackIndex];
+			stack[stackIndex] = null;
+			stackIndex -= 1;
+			
+			// move to right child 
+			current = current.getRight();
+		}
+		
+		return new Iterator() {
+			int index = 0;
+
+			/**
+			 * Returns {@code true} if the iteration has more elements.
+			 *
+			 * @return {@code true} if there are remaining elements to iterate over
+			 */
+			@Override
+			public boolean hasNext() {
+				if (index < preorderCopy.length) {
+					return true;
+				}
+				return false;
+			}
+			
+			/**
+			 * Returns the next {@link String} element in the iteration.
+			 *
+			 * @return the next {@link String} element in the iteration
+			 * @throws NoSuchElementException if the iteration has no more elements
+			 */
+			@Override
+			public String next() throws NoSuchElementException {
+				if (!hasNext()) {
+					throw new NoSuchElementException();
+				}
+				
+				String element = preorderCopy[index].getElement();
+				index += 1;
+				return element;
+			}
+		};
 	}
 
 	@Override

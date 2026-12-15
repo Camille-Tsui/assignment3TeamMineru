@@ -18,8 +18,8 @@ import implementations.BSTree;
 import utilities.Iterator;
 
 /**
- * Main class for the Tracker program.
- * Run with: java -jar Tracker.jar &lt;input.txt&gt; -pf/-pl/-po [-f&lt;output.txt&gt;]
+ * Main class for the Tracker program. Run with: java -jar Tracker.jar
+ * &lt;input.txt&gt; -pf/-pl/-po [-f&lt;output.txt&gt;]
  */
 public class Tracker {
 
@@ -33,9 +33,9 @@ public class Tracker {
 	 * Checks the arguments, processes the file and prints the report.
 	 *
 	 * @param args input file, -pf/-pl/-po, and optional -f&lt;output.txt&gt;
-	 * @throws IOException 
-	 * @throws FileNotFoundException 
-	 * @throws ClassNotFoundException 
+	 * @throws IOException
+	 * @throws FileNotFoundException
+	 * @throws ClassNotFoundException
 	 */
 	public static void main(String[] args) throws FileNotFoundException, IOException, ClassNotFoundException {
 
@@ -73,60 +73,56 @@ public class Tracker {
 			}
 		}
 	}
-	
-	public static void logReader(String filePath) throws FileNotFoundException, IOException, ClassNotFoundException {
-		
-		
+
+	public static void logReader(String filePath)  {
+
 //			loads the repository file
-			if (new File ("repository.ser").exists()) {
+		if (new File("repository.ser").exists()) {
 			try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("repository.ser"))) {
-				tree = (BSTree) ois.readObject(); 
+				tree = (BSTree) ois.readObject();
 				data = (HashMap<String, LinkedHashMap<String, ArrayList<Integer>>>) ois.readObject();
-//				System.out.println(data);
+			} catch (IOException |ClassNotFoundException e) {
+				System.out.println("Error: could not load repository.ser " + e.getMessage());
+				e.printStackTrace();
+		        return; 
+				
 			}
-			
 		}
-			
-		
+//		reads the log file
 		try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
 			String fileName = new File(filePath).getName();
 			String line;
 			int linenumber = 0;
-			while((line = reader.readLine()) != null) {
+			while ((line = reader.readLine()) != null) {
 				linenumber++;
-				
-				String errorCode = (line.trim().split(" ")[0]);
-				tree.add(errorCode);
-				ArrayList<Integer> dataArray = data.computeIfAbsent(errorCode, t -> new LinkedHashMap<>()).computeIfAbsent(fileName, t -> new ArrayList<>());
+				String errorCode = (line.trim().split(" ")[0]); //grabs just the code
+				tree.add(errorCode); 
+				ArrayList<Integer> dataArray = data.computeIfAbsent(errorCode, t -> new LinkedHashMap<>()) 
+						.computeIfAbsent(fileName, t -> new ArrayList<>());
 				if (!dataArray.contains(linenumber)) {
 
 					dataArray.add(linenumber);
 				}
 
-				
 			}
-//			System.out.println(data);
-//			Iterator it = tree.inorderIterator();
-//			while (it.hasNext()) {
-//			    System.out.println(it.next());
-//			}
+
 		} catch (FileNotFoundException e) {
-			// TODO Auto-generated catch block
+			System.out.println("ERROR: cant find file path "+ filePath);
 			e.printStackTrace();
+			return;
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
+			System.out.println("ERROR: cant read  "+ filePath);
 			e.printStackTrace();
+			return;
 		}
 //		saves to repository.ser
-		try (ObjectOutputStream oos  = new ObjectOutputStream(new FileOutputStream("repository.ser"))) {
-			oos .writeObject(tree);
-			oos .writeObject(data);
-	    } catch (FileNotFoundException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+		try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("repository.ser"))) {
+			oos.writeObject(tree);
+			oos.writeObject(data);
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
+			System.out.println("ERROR: cant save to repository.ser");
 			e.printStackTrace();
+			
 		}
 	}
 

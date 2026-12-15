@@ -62,10 +62,6 @@ public class Tracker {
 		}
 		logReader(inputFile);
 
-		// TODO: load repository.ser if it exists
-		// TODO: read inputFile and add the codes to tree and data
-		// TODO: save tree and data to repository.ser
-
 		if (outputFile == null) {
 			ReportPrinter.printReport(tree, data, option, System.out);
 		} else {
@@ -86,12 +82,11 @@ public class Tracker {
 			try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("repository.ser"))) {
 				tree = (BSTree) ois.readObject(); 
 				data = (HashMap<String, LinkedHashMap<String, ArrayList<Integer>>>) ois.readObject();
-				System.out.println(data);
+//				System.out.println(data);
 			}
 			
 		}
 			
-		
 		
 		try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
 			String fileName = new File(filePath).getName();
@@ -102,7 +97,12 @@ public class Tracker {
 				
 				String errorCode = (line.trim().split(" ")[0]);
 				tree.add(errorCode);
-				data.computeIfAbsent(errorCode, t -> new LinkedHashMap<>()).computeIfAbsent(fileName, t -> new ArrayList<>()).add(linenumber);
+				ArrayList<Integer> dataArray = data.computeIfAbsent(errorCode, t -> new LinkedHashMap<>()).computeIfAbsent(fileName, t -> new ArrayList<>());
+				if (!dataArray.contains(linenumber)) {
+
+					dataArray.add(linenumber);
+				}
+
 				
 			}
 //			System.out.println(data);

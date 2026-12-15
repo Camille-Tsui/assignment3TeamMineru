@@ -1,12 +1,17 @@
 package appDomain;
 
+import java.io.BufferedReader;
+import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 
 import implementations.BSTree;
+import utilities.Iterator;
 
 /**
  * Main class for the Tracker program.
@@ -48,6 +53,7 @@ public class Tracker {
 			}
 			outputFile = args[2].substring(2); // remove the -f
 		}
+		logReader(inputFile);
 
 		// TODO: load repository.ser if it exists
 		// TODO: read inputFile and add the codes to tree and data
@@ -62,6 +68,31 @@ public class Tracker {
 			} catch (FileNotFoundException e) {
 				System.out.println("Could not create " + outputFile);
 			}
+		}
+	}
+	
+	public static void logReader(String filePath) {
+		try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+			String fileName = new File(filePath).getName();
+			String line;
+			int linenumber = 0;
+			while((line = reader.readLine()) != null) {
+				linenumber++;
+				tree.add(line);
+				data.computeIfAbsent(line, t -> new LinkedHashMap<>()).computeIfAbsent(fileName, t -> new ArrayList<>()).add(linenumber);
+				
+			}
+			System.out.println(data);
+			Iterator it = tree.inorderIterator();
+			while (it.hasNext()) {
+			    System.out.println(it.next());
+			}
+		} catch (FileNotFoundException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
 		}
 	}
 

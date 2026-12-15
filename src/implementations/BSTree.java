@@ -28,26 +28,48 @@ import utilities.*;
  * this class and its implementations.
  * </p>
  */
+//AI usage disclaimer: AI was used for creating the Java Doc comments
 public class BSTree implements BSTreeADT, Serializable
 {
 
 	/**
-	 * 
+	 * Unique identifier for serialization compatibility.
 	 */
 	private static final long serialVersionUID = 1L;
 	
+	/**
+	 * Reference to the root node of the binary search tree.
+	 */
 	private BSTreeNode root;
+	
+	/**
+	 * The total number of elements currently stored in the tree.
+	 */
 	private int size = 0;
 	
+	/**
+	 * Constructs an empty {@code BSTree} with a {@code null} root.
+	 */
 	public BSTree() {
 		this.root = null;
 	}
 	
+	/**
+	 * Constructs a {@code BSTree} initialized with a single root node containing the specified element.
+	 *
+	 * @param element the {@code String} value to store in the root node
+	 */
 	public BSTree(String element) {
 		this.root = new BSTreeNode(element, null, null);
 		size += 1;
 	}
 
+	/**
+	 * Retrieves the root node of the binary search tree.
+	 *
+	 * @return the root {@link BSTreeNode} of this tree
+	 * @throws NullPointerException if the tree is empty and the root is {@code null}
+	 */
 	@Override
 	public BSTreeNode getRoot() throws NullPointerException {
 		if (root == null) {
@@ -56,6 +78,12 @@ public class BSTree implements BSTreeADT, Serializable
 		return root;
 	}
 
+	/**
+	 * Determines the height of the binary search tree, defined as the number of nodes
+	 * along the longest path from the root node down to the farthest leaf node.
+	 *
+	 * @return the height of the tree, or {@code 0} if the tree is empty
+	 */
 	@Override
 	public int getHeight() { 
 		if (root == null) {
@@ -64,6 +92,12 @@ public class BSTree implements BSTreeADT, Serializable
 		return getNodeHeight(root);
 	}
 	
+	/**
+	 * Recursively calculates the height of the subtree rooted at the specified node.
+	 *
+	 * @param node the root {@link BSTreeNode} of the subtree to measure
+	 * @return the height of the subtree rooted at {@code node}
+	 */
 	private int getNodeHeight(BSTreeNode node) {
 		int leftHeight = 0;
 		int rightHeight = 0;
@@ -78,11 +112,21 @@ public class BSTree implements BSTreeADT, Serializable
 		return 1 + Math.max(leftHeight, rightHeight);
 	}
 
+	/**
+	 * Returns the number of elements currently stored in this binary search tree.
+	 *
+	 * @return the number of elements in the tree
+	 */
 	@Override
 	public int size() {
 		return size;
 	}
 
+	/**
+	 * Checks whether the binary search tree contains no elements.
+	 *
+	 * @return {@code true} if the tree has no elements, {@code false} otherwise
+	 */
 	@Override
 	public boolean isEmpty() {
 		if (size == 0) {
@@ -91,6 +135,9 @@ public class BSTree implements BSTreeADT, Serializable
 		return false;
 	}
 
+	/**
+	 * Removes all elements from the binary search tree, resetting it to an empty state.
+	 */
 	@Override
 	public void clear() {
 		root = null;
@@ -98,6 +145,13 @@ public class BSTree implements BSTreeADT, Serializable
 		
 	}
 
+	/**
+	 * Checks if the binary search tree contains the specified {@code String} entry.
+	 *
+	 * @param entry the {@code String} element to search for
+	 * @return {@code true} if the element exists in the tree, {@code false} otherwise
+	 * @throws NullPointerException if {@code entry} is {@code null}
+	 */
 	@Override
 	public boolean contains(String entry) throws NullPointerException {
 		if (entry == null) {
@@ -110,6 +164,13 @@ public class BSTree implements BSTreeADT, Serializable
 		return false;
 	}
 
+	/**
+	 * Searches the binary search tree for the node containing the specified {@code String} entry.
+	 *
+	 * @param entry the {@code String} element to locate
+	 * @return the {@link BSTreeNode} containing {@code entry}, or {@code null} if not found
+	 * @throws NullPointerException if {@code entry} is {@code null}
+	 */
 	@Override
 	public BSTreeNode search(String entry) throws NullPointerException {
 		if (entry == null) {
@@ -141,6 +202,14 @@ public class BSTree implements BSTreeADT, Serializable
 		return null;
 	}
 
+	/**
+	 * Inserts a new {@code String} element into its proper position in the binary search tree.
+	 * Duplicate elements are not added.
+	 *
+	 * @param newEntry the {@code String} element to add to the tree
+	 * @return {@code true} if the element was successfully added, or {@code false} if it already exists
+	 * @throws NullPointerException if {@code newEntry} is {@code null}
+	 */
 	@Override
 	public boolean add(String newEntry) throws NullPointerException {
 		if (newEntry == null) {
@@ -183,6 +252,12 @@ public class BSTree implements BSTreeADT, Serializable
 		return true;
 	}
 
+	/**
+	 * Finds and returns the node containing the smallest element in the binary search tree
+	 * without removing it.
+	 *
+	 * @return the {@link BSTreeNode} with the minimum element, or {@code null} if the tree is empty
+	 */
 	@Override
 	public BSTreeNode findMin() {
 		if (root == null) {
@@ -197,6 +272,12 @@ public class BSTree implements BSTreeADT, Serializable
 		return current;
 	}
 
+	/**
+	 * Finds and returns the node containing the largest element in the binary search tree
+	 * without removing it.
+	 *
+	 * @return the {@link BSTreeNode} with the maximum element, or {@code null} if the tree is empty
+	 */
 	@Override
 	public BSTreeNode findMax() {
 		if (root == null) {
@@ -211,6 +292,11 @@ public class BSTree implements BSTreeADT, Serializable
 		return current;
 	}
 
+	/**
+	 * Removes and returns the node containing the smallest element in the binary search tree.
+	 *
+	 * @return the removed {@link BSTreeNode} containing the minimum element, or {@code null} if the tree is empty
+	 */
 	@Override
 	public BSTreeNode removeMin() {
 		if (root == null) {
@@ -237,6 +323,11 @@ public class BSTree implements BSTreeADT, Serializable
 		return min;
 	}
 
+	/**
+	 * Removes and returns the node containing the largest element in the binary search tree.
+	 *
+	 * @return the removed {@link BSTreeNode} containing the maximum element, or {@code null} if the tree is empty
+	 */
 	@Override
 	public BSTreeNode removeMax() {
 		if (root == null) {
@@ -263,6 +354,12 @@ public class BSTree implements BSTreeADT, Serializable
 		return max;
 	}
 
+	/**
+	 * Generates an iterator that traverses the binary search tree in-order
+	 * (left subtree, current node, right subtree), yielding elements in natural ascending order.
+	 *
+	 * @return an {@link Iterator} over the tree's {@code String} elements in in-order sequence
+	 */
 	@Override
 	public Iterator inorderIterator() {
 		// putting everything in order
@@ -329,6 +426,12 @@ public class BSTree implements BSTreeADT, Serializable
 		
 	}
 
+	/**
+	 * Generates an iterator that traverses the binary search tree in pre-order
+	 * (current node, left subtree, right subtree).
+	 *
+	 * @return an {@link Iterator} over the tree's {@code String} elements in pre-order sequence
+	 */
 	@Override
 	public Iterator preorderIterator() {
 		// putting everything in order
@@ -394,6 +497,12 @@ public class BSTree implements BSTreeADT, Serializable
 		};
 	}
 
+	/**
+	 * Generates an iterator that traverses the binary search tree in post-order
+	 * (left subtree, right subtree, current node).
+	 *
+	 * @return an {@link Iterator} over the tree's {@code String} elements in post-order sequence
+	 */
 	@Override
 	public Iterator postorderIterator() {
 		// putting everything in order
